@@ -1,95 +1,44 @@
-# Getting Started with Modbux
+# Modbux Wiki
 
-Welcome to Modbux! This guide will help you get up and running quickly.
+Welcome to the Modbux documentation! Modbux is a powerful Modbus testing and simulation tool that supports both client and server functionality.
 
-## Installation
+## What is Modbux?
 
-### Download
+Modbux is a desktop application that allows you to:
 
-1. Go to the [latest release](https://github.com/ploxc/modbux/releases/latest)
-2. Download the appropriate version for your platform:
-   - **Windows**: `modbux-{version}-x64-setup.exe`
-   - **macOS**: `modbux-{version}-universal.dmg`
+- **Test Modbus devices** as a client (connect to and read/write Modbus devices)
+- **Simulate Modbus devices** as a server (create virtual Modbus devices for testing)
+- **Work with both TCP and RTU protocols**
+- **Split client and server** in separate windows for local testing
 
-### Install
+## Quick Navigation
 
-**Windows:**
-- Run the `.exe` installer
-- Follow the installation wizard
-- Launch Modbux from the Start Menu or desktop shortcut
-  - Click "More info" → "Run anyway"
+### Getting Started
 
-**macOS:**
-- Open the `.dmg` file
-- Drag Modbux to your Applications folder
-- Launch from Applications
-  - Right-click the app and select "Open" (or go to System Preferences → Security & Privacy → "Open Anyway")
+- [Installation & First Launch](Getting-Started.md)
+- [Understanding the Interface](Navigation.md)
 
+### Client Mode
 
-## First Launch
+- [Client Mode Overview](Client-Overview)
+- [Connecting to Devices](Client-Connection)
+- [Reading & Writing Registers](Client-Register-Operations)
+- [Advanced Features](Client-Advanced-Features)
 
-When you open Modbux, you'll see a split-view interface:
+### Server Mode
 
-<img width="475" alt="image" src="https://github.com/user-attachments/assets/696b5c96-7c30-46ad-8870-6cd900b8390a" />
+- [Server Mode Overview](Server-Overview)
+- [Configuring Registers](Server-Register-Configuration)
+- [Simulation Features](Server-Simulation)
 
-- **Left side**: Server mode (simulate Modbus devices)
-- **Right side**: Client mode (connect to Modbus devices)
-- **Middle**: Split client and server window
+## Need Help?
 
-You can work with both sides simultaneously or focus on just one.
+If you encounter any issues or have questions:
 
-## Quick Start: Client Mode
+- Check the relevant documentation page above
+- [Report an issue on GitHub](https://github.com/ploxc/modbux/issues)
+- [View the source code](https://github.com/ploxc/modbux)
 
-### Connecting to a Device
+## About
 
-#### 1. Configure Connection
-
-##### TCP
-
-<img width="519" alt="image" src="https://github.com/user-attachments/assets/f96c077b-46dd-409b-960a-5ceb61f76083" />
-
-   - Select connection type: **TCP**
-   - Enter the device IP address
-   - Set the port (default: 502)
-   - Choose the Unit ID
-   - Click `CONNECT`
-
-##### RTU
-
-<img width="836" alt="image" src="https://github.com/user-attachments/assets/cd4bcd78-f573-4cba-a17b-c39f3ecbef84" />
-
-   - Select connection type: **RTU**
-   - Enter the serial port: [selecting serial ports](#selecting-serial-ports)
-   - Set the baudrate, parity, data and stop bits.
-   - Choose the Unit ID (Slave ID)
-   - Click `CONNECT`
-
-###### Selecting Serial Ports
-
-When you have connected a USB-to-RS485 serial adapter:
-
-**Windows:**
-- COM ports are listed as `COM1`, `COM3`, `COM5`, etc.
-- Find available ports in Device Manager → Ports (COM & LPT)
-- Type in the port it has been given.
-
-**macOS:**
-
-```bash
-ls /dev/cu.*
-```
-
-- Ports appear as `/dev/cu.usbserial-XXXX`
-- Use the `cu.` variant (not `tty.`)
-- Example: `/dev/cu.usbserial-0001`
-- Type in the full path
-
-#### 2. Read Registers
-   - Select the register type (Holding Registers, Input Registers, Coils, Discrete Inputs)
-   - Enter the starting address
-   - Enter the number of registers to read
-   - Click `READ` for a single readout or `POLL` for continous monitoring 
-
-...
-
-to be continued 😆 
+Modbux is developed by [Ploxc](https://github.com/ploxc) and is open source.
