@@ -4,7 +4,7 @@
 # Client
 ### [Overview](Client-Overview)
 ### [Connection](Client-Connection)
-### [Register Operations](Client-Register-Operations)
+### [Register Grid](Client-Register-Grid)
 ### [Advanced Features](client-Advanced-Features)
 # Server
 ### [Overview](Server-Overview)
