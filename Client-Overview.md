@@ -1,5 +1,3 @@
-# Client Overview
-
 Client mode allows you to connect to Modbus devices, read and write registers, and monitor device communication in real-time.
 
 ## What is Client Mode?
