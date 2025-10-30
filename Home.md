@@ -1,5 +1,3 @@
-# Modbux Wiki
-
 Welcome to the Modbux documentation! Modbux is a powerful Modbus testing and simulation tool that supports both client and server functionality.
 
 ## What is Modbux?
