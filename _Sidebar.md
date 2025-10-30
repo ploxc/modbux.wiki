@@ -1,6 +1,7 @@
 # [Home](Home)
 ### [Getting Started](Getting-Started)
 ### [Navigation](Navigation-&-Interface)
+### [Understanding Modbus](Understanding-Modbus)
 # Client
 ### [Overview](Client-Overview)
 ### [Connection](Client-Connection)
@@ -10,4 +11,3 @@
 ### [Overview](Server-Overview)
 ### [Register Configuration](Server-Register-Configuration)
 ### [Simulation](Server-Simulation)
-# Use Cases
