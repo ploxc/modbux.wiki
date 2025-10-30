@@ -1,5 +1,3 @@
-# Client Mode - Connecting to Devices
-
 This guide explains how to connect to Modbus devices using both TCP and RTU protocols.
 
 ## Connection Panel
