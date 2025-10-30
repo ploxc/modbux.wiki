@@ -15,8 +15,8 @@ Modbux is a desktop application that allows you to:
 
 ### Getting Started
 
-- [Installation & First Launch](Getting-Started.md)
-- [Understanding the Interface](Navigation.md)
+- [Installation & First Launch](Getting-Started)
+- [Understanding the Interface](Navigation)
 
 ### Client Mode
 
