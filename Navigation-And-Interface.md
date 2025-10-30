@@ -1,5 +1,3 @@
-# Navigation & Interface
-
 This page explains how to navigate Modbux and understand its interface.
 
 ## Home Screen
