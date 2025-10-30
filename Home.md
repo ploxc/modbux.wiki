@@ -13,6 +13,7 @@ Modbux is a desktop application that allows you to:
 
 - [Installation & First Launch](Getting-Started)
 - [Understanding the Interface](Navigation)
+- [Understanding Modbus Protocol](Understanding-Modbus)
 
 ### Client Mode
 
