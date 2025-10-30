@@ -1,6 +1,6 @@
 # [Home](Home)
 ### [Getting Started](Getting-Started)
-### [Navigation](Navigation)
+### [Navigation](Navigation-&-Interface)
 # Client
 ### [Overview](Client-Overview)
 ### [Connection](Client-Connection)
