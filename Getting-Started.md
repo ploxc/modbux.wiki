@@ -1,5 +1,3 @@
-# Getting Started with Modbux
-
 Welcome to Modbux! This guide will help you get up and running quickly.
 
 ## Installation
