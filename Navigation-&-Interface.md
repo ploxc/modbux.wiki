@@ -41,7 +41,7 @@ When you're in Client mode and have an active connection, you'll see an orange i
 
 ### Home Button
 
-<img width="50" height="49" alt="image" src="https://github.com/user-attachments/assets/7d5cac7e-f47a-461b-b9fc-135717e71045" />
+<img width="50" alt="image" src="https://github.com/user-attachments/assets/7d5cac7e-f47a-461b-b9fc-135717e71045" />
 
 In both Client and Server modes, you'll find a **Home** button in the top-left corner:
 
