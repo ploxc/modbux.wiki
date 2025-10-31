@@ -10,5 +10,5 @@
 # Server
 ### [Overview](Server-Overview)
 ### [Quick Start](Server-Quick-Start)
-### [Register Configuration](Server-Register-Configuration)
+### [Configuration](Server-Configuration)
 ### [Simulation](Server-Simulation)
