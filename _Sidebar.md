@@ -9,5 +9,6 @@
 ### [Advanced Features](client-Advanced-Features)
 # Server
 ### [Overview](Server-Overview)
+### [Quick Start](Server-Quick-Start)
 ### [Register Configuration](Server-Register-Configuration)
 ### [Simulation](Server-Simulation)
