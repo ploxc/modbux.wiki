@@ -59,6 +59,8 @@ The scan displays a grid showing:
 
 Scan an address range to find registers containing non-zero values.
 
+**Warning:** Scanning sends many read requests to your device in quick succession. Make sure your device can handle the load - some devices may become unresponsive or slow during intensive scanning. Start with small address ranges to test.
+
 ### How to Use
 
 1. Ensure you're connected to a device
