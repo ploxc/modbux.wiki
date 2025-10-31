@@ -63,6 +63,8 @@ The scan displays a grid showing:
 
 Scan an address range to find registers containing non-zero values.
 
+<img width="777" alt="image" src="https://github.com/user-attachments/assets/d953f3d7-3bae-4a3d-8afc-614b728de52b" />
+
 **Warning:** Scanning sends many read requests to your device in quick succession. Make sure your device can handle the load - some devices may become unresponsive or slow during intensive scanning. Start with small address ranges to test.
 
 ### How to Use
