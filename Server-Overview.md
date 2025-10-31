@@ -179,8 +179,6 @@ Displays configured registers with the following columns:
 - Modbux suggests first available address automatically
 - Validates address conflicts and address space limits
 
-<img width="477" alt="image" src="https://github.com/user-attachments/assets/c670bacc-6e55-400b-89a7-f63490dea0a0" />
-
 **Batch Clear Button** (within each container):
 
 - Removes all registers of that type for the current Unit ID
