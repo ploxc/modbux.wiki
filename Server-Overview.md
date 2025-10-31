@@ -169,7 +169,6 @@ Displays configured registers with the following columns:
   - Helps when sharing configurations with team members
 - **Actions**: Per-row action buttons
   - **Edit Icon** (pencil): Modify register configuration
-  - **Delete Icon** (trash): Remove this register
 
 ### Register Actions
 
@@ -179,6 +178,8 @@ Displays configured registers with the following columns:
 - Configure: Address, Data Type, Value (Static or Generator), Comment, Endianness
 - Modbux suggests first available address automatically
 - Validates address conflicts and address space limits
+
+<img width="477" alt="image" src="https://github.com/user-attachments/assets/c670bacc-6e55-400b-89a7-f63490dea0a0" />
 
 **Batch Clear Button** (within each container):
 
