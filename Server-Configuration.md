@@ -41,6 +41,8 @@ Run up to 10 independent server instances simultaneously:
 
 ### Adding Numeric Registers
 
+<img width="477" alt="image" src="https://github.com/user-attachments/assets/c670bacc-6e55-400b-89a7-f63490dea0a0" />
+
 To add an Input or Holding Register:
 
 1. Expand the appropriate register type container (Input Registers or Holding Registers)
@@ -116,6 +118,8 @@ This matches how Modbus groups bits into bytes for efficient communication.
 - **Warning**: Cannot be undone
 
 ## Value Generators
+
+<img width="607" alt="image" src="https://github.com/user-attachments/assets/eef01ae0-e1b1-405b-a7bf-e63251627650" />
 
 Value generators create dynamic, changing values for realistic simulation. Instead of fixed values, generators produce random values within a specified range at regular intervals.
 
