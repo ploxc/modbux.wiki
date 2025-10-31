@@ -196,5 +196,5 @@ If you see rows appearing in the readout table, your connection is working.
 
 ## Next Steps
 
-- [Learn about register operations](Client-Register-Operations)
+- [Learn about the register grid](Client-Register-Grid)
 - [Explore advanced features](Client-Advanced-Features)

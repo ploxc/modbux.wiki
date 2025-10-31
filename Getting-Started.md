@@ -72,6 +72,6 @@ If you want to **test both client and server simultaneously**:
 
 ## What's Next?
 
-- Learn about [navigating the interface](Navigation)
+- Learn about [navigating the interface](Navigation-&-Interface)
 - Explore [Client Mode](Client-Overview)
 - Explore [Server Mode](Server-Overview)
