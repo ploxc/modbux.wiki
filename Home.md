@@ -19,7 +19,7 @@ Modbux is a desktop application that allows you to:
 
 - [Client Mode Overview](Client-Overview)
 - [Connecting to Devices](Client-Connection)
-- [Reading & Writing Registers](Client-Register-Operations)
+- [Reading & Writing Registers](Client-Register-Grid)
 - [Advanced Features](Client-Advanced-Features)
 
 ### Server Mode
