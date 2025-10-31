@@ -148,6 +148,8 @@ Each container expands to show the register grid and an **Add Register** button.
 
 ### Register Grid (Within Each Container)
 
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/a54c1748-4f7a-44f3-a21f-6bdb0f6a8dd9" />
+
 Displays configured registers with the following columns:
 
 - **Address**: Register address (0-65535)
