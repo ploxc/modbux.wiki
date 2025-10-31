@@ -114,5 +114,5 @@ Display configured registers:
 ## Next Steps
 
 - [Quick Start](Server-Quick-Start)
-- [Learn about register configuration](Server-Register-Configuration)
+- [Learn about configuration](Server-Configuration)
 - [Test with Client mode](Client-Overview)
