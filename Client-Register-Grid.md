@@ -251,6 +251,8 @@ Click the **EYE** icon in the toolbar to display your configuration in the grid.
 
 ## Advanced Mode
 
+<img width="225" alt="image" src="https://github.com/user-attachments/assets/bb2e19d4-e296-4be0-b79a-be74cbbf9536" />
+
 Enable **Advanced Mode** via COG menu to:
 
 - Show additional columns: int16, uint16, int32, uint32, float
