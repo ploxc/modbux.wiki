@@ -62,6 +62,8 @@ Use Server mode when you need to:
 
 ### Top Bar
 
+<img width="981" alt="image" src="https://github.com/user-attachments/assets/495ff2bb-2d03-47b0-bb80-32180fd03217" />
+
 All controls are located in a single horizontal bar at the top of the interface (left to right):
 
 **HOME BUTTON** - Returns to the main Modbux home screen
@@ -120,6 +122,8 @@ All controls are located in a single horizontal bar at the top of the interface 
 **Important Note:** Servers start automatically when configured. There is no manual start/stop control - servers are always running and ready to accept connections.
 
 ### Register Containers
+
+<img width="715" alt="image" src="https://github.com/user-attachments/assets/8cc2d632-9e8b-4b30-9d31-e78802870fbc" />
 
 Four collapsible containers, one for each Modbus register type. All containers are visible simultaneously - click to expand/collapse:
 
