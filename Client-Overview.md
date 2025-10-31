@@ -45,6 +45,8 @@ See [Client Connection](Client-Connection) for connection details.
 
 ### 1. Connection Panel (Top Right)
 
+<img width="613" alt="image" src="https://github.com/user-attachments/assets/c74ed2e7-f654-4660-99c6-aff1054ddefa" />
+
 Configure your connection to the Modbus device:
 
 - Protocol toggle (TCP or RTU)
@@ -53,6 +55,8 @@ Configure your connection to the Modbus device:
 - Connect/Disconnect button (turns yellow when connected)
 
 ### 2. Register Configuration Panel (Top Left)
+
+<img width="484" alt="image" src="https://github.com/user-attachments/assets/0022021e-e6a1-43fd-9472-018b399b4a38" />
 
 Define what data you want to read or write:
 
@@ -83,6 +87,8 @@ Define what data you want to read or write:
 
 **Left side:**
 
+<img width="326" alt="image" src="https://github.com/user-attachments/assets/35bf9189-5b80-499c-acb4-7df9c31c4568" />
+
 - **POLL**: Toggle continuous polling at configured interval
 - **READ**: Single read operation
 - **BE/LE Toggle**: Big-Endian or Little-Endian byte order for multi-register data types (16-bit registers only)
@@ -93,6 +99,8 @@ Define what data you want to read or write:
 - **RAW**: Display values without applied scaling
 
 **Right side (aligned right):**
+
+<img width="558" alt="image" src="https://github.com/user-attachments/assets/9d5d8f91-fb30-4473-b1b8-628101bf5fbb" />
 
 - **EYE Icon**: Show configured registers from loaded configuration
 - **Load/Save/Clear Configuration Icons**: Manage register configurations
