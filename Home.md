@@ -25,7 +25,8 @@ Modbux is a desktop application that allows you to:
 ### Server Mode
 
 - [Server Mode Overview](Server-Overview)
-- [Configuring Registers](Server-Register-Configuration)
+- [Gettings Started](Server-Getting-Started)
+- [Configure Servers](Server-Configuration)
 - [Simulation Features](Server-Simulation)
 
 ## Need Help?
