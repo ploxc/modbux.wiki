@@ -1,5 +1,7 @@
 This page covers advanced scanning features for discovering Unit IDs and register data.
 
+<img width="225" alt="image" src="https://github.com/user-attachments/assets/bb2e19d4-e296-4be0-b79a-be74cbbf9536" />
+
 ## Scan Unit IDs
 
 Scan a range of Unit IDs to discover which Unit IDs respond on the connected device.
