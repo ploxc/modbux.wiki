@@ -6,6 +6,8 @@ This page covers advanced scanning features for discovering Unit IDs and registe
 
 Scan a range of Unit IDs to discover which Unit IDs respond on the connected device.
 
+<img width="1183" alt="image" src="https://github.com/user-attachments/assets/0dde710b-07a3-4b07-bba0-eafb8f8f146e" />
+
 ### How to Use
 
 1. Ensure you're connected to a device
