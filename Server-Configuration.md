@@ -1,8 +1,8 @@
 Complete guide for configuring servers and registers in Server mode.
 
-<img width="981" alt="image" src="https://github.com/user-attachments/assets/495ff2bb-2d03-47b0-bb80-32180fd03217" />
-
 ## Server Settings
+
+<img width="981" alt="image" src="https://github.com/user-attachments/assets/495ff2bb-2d03-47b0-bb80-32180fd03217" />
 
 ### Server Name
 
