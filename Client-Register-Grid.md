@@ -4,6 +4,8 @@ This guide covers the register grid interface, reading, writing, and monitoring 
 
 ## Reading Registers
 
+<img width="326" alt="image" src="https://github.com/user-attachments/assets/35bf9189-5b80-499c-acb4-7df9c31c4568" />
+
 ### Single Read
 
 1. Configure the registers in the Register Configuration Panel (type, address, length)
@@ -28,6 +30,8 @@ This guide covers the register grid interface, reading, writing, and monitoring 
 
 ### Poll Rate and Timeout Configuration
 
+<img width="342" alt="image" src="https://github.com/user-attachments/assets/c821f6fb-d513-4160-bb6e-12883c28f5d7" />
+
 Adjust timing settings:
 
 1. Click the **Time Settings** icon (clock icon in toolbar)
@@ -39,6 +43,8 @@ Adjust timing settings:
 ## Writing Registers
 
 ### Writing Holding Registers
+
+<img width="397" height="58" alt="image" src="https://github.com/user-attachments/assets/323e573c-bfcc-4b80-951d-06702552d668" />
 
 Holding registers can be written individually from the grid:
 
@@ -73,6 +79,9 @@ Coils can be written from the grid:
 ## Data Grid Columns
 
 ### For 16-bit Registers (Input Registers & Holding Registers)
+
+<img width="734" alt="image" src="https://github.com/user-attachments/assets/9a7a9bf4-0909-458c-8f8b-a22f520f4e29" />
+
 
 **Standard Columns:**
 
