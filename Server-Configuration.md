@@ -1,55 +1,268 @@
-This guide covers how to configure servers, registers, and manage your server setup in Server mode.
+Complete guide for configuring servers and registers in Server mode.
 
-## Configuring Registers
+## Server Settings
+
+### Server Name
+
+Give your server a descriptive name to identify it when running multiple instances:
+
+- Displayed in the top bar
+- Saved with configuration files
+- Helpful when managing multiple servers
+
+### Port Configuration
+
+Each server requires a unique network port:
+
+- **Automatic assignment**: Modbux automatically assigns the next available port
+  - First server: 502 (standard Modbus TCP port)
+  - Additional servers: Next available port (503, 504, etc.)
+- **Manual override**: You can manually change the port if needed
+  - Range: 0-65535
+  - Modbux validates port availability
+  - Detects conflicts with other Modbux servers and system applications
+- **Administrator privileges**: Ports below 1024 may require elevated permissions on some systems
+
+### Managing Multiple Servers
+
+Run up to 10 independent server instances simultaneously:
+
+1. Click the **+ Icon** to add a new server
+2. Modbux automatically assigns the next available port (you can change it manually if needed)
+3. Each server maintains its own:
+   - Port number
+   - Server name
+   - Unit ID configurations (248 Unit IDs per server)
+   - Register configurations
+4. Switch between servers using the server selector button group
+5. Delete servers with the **Trash Icon**
+
+## Register Configuration
 
 ### Adding Numeric Registers
 
-To add an Input or Holding Register, select the appropriate register type tab and click the **Add** button. You'll need to configure several parameters:
+To add an Input or Holding Register:
 
-**Address:** Choose an address between 0 and 65535. The address must not conflict with existing registers. Multi-register data types (32-bit and 64-bit) automatically allocate consecutive addresses, so a double at address 100 will occupy addresses 100-103.
+1. Expand the appropriate register type container (Input Registers or Holding Registers)
+2. Click the **Add Register** button
+3. Configure the following parameters:
 
-**Data Type:** Server mode supports 8 numeric data types. Single-register types (**int16**, **uint16**) occupy one 16-bit register. Two-register types (**int32**, **uint32**, **float**) occupy two consecutive registers for 32-bit values. Four-register types (**int64**, **uint64**, **double**) occupy four consecutive registers for 64-bit values.
+**Address:**
 
-**Value:** Set the initial value - either a static (fixed) value or configure a generator for dynamic values that change automatically. See [Server Simulation](Server-Simulation) for generator details.
+- Range: 0-65535
+- Must not conflict with existing registers
+- Multi-register types automatically allocate consecutive addresses
+- Example: A double at address 100 occupies addresses 100-103
 
-**Comment:** Add optional descriptive text to document the register's purpose, units, or value ranges. This helps when sharing configurations with team members.
+**Data Type:**
+
+- **16-bit types** (1 register): int16, uint16
+- **32-bit types** (2 registers): int32, uint32, float
+- **64-bit types** (4 registers): int64, uint64, double
+
+**Value:**
+
+- **Static**: Fixed value you set manually
+- **Generator**: Dynamic values that change automatically (see Value Generators section below)
+
+**Comment:**
+
+- Optional descriptive text
+- Document register purpose, units, or value ranges
+- Helpful when sharing configurations
+
+**Endianness** (32-bit and 64-bit types only):
+
+- **Big Endian (BE)**: Default, Modbus standard (most significant byte first)
+- **Little Endian (LE)**: Less common, for proprietary implementations
 
 ### Adding Boolean Registers
 
-Boolean registers (Coils and Discrete Inputs) are added in groups. Select the register type tab, click **Add**, specify a starting address and count (typically 8 or multiples of 8), and the bits are added with consecutive addresses. This matches how Modbus groups bits into bytes for efficient communication.
+Boolean registers (Coils and Discrete Inputs) are added in groups:
 
-### Editing and Deleting
+1. Expand the register type container (Coils or Discrete Inputs)
+2. Click **Add**
+3. Configure:
+   - **Starting address**: First bit address (0-65535)
+   - **Count**: Number of bits to add (typically 8 or multiples of 8)
+4. Bits are added with consecutive addresses
 
-Click the **Edit** icon (pencil) next to any numeric register to modify its address, data type, value, or comment. Boolean registers can be toggled by clicking directly on their value in the grid - changes apply immediately and connected clients see updates in real-time. To delete registers, click the **Delete** icon (trash) for individual registers, or use **Clear All** to remove all registers of a specific type at once.
+This matches how Modbus groups bits into bytes for efficient communication.
+
+### Editing Registers
+
+**Numeric registers:**
+
+- Click the **Edit Icon** (pencil) next to the register
+- Modify any parameter: address, data type, value, comment, endianness
+- Changes apply immediately
+
+**Boolean registers:**
+
+- Click directly on the bit value to toggle it
+- Changes are instant and visible to connected clients
+
+### Deleting Registers
+
+**Individual deletion:**
+
+- Click the **Trash Icon** next to the register
+- Register is removed immediately
+
+**Batch deletion:**
+
+- Click **Clear All** button in the register container
+- Removes all registers of that type for the current Unit ID
+- **Warning**: Cannot be undone
+
+## Value Generators
+
+Value generators create dynamic, changing values for realistic simulation. Instead of fixed values, generators produce random values within a specified range at regular intervals.
+
+### When to Use Generators
+
+Use generators to simulate:
+
+- Sensor readings that fluctuate (temperature, pressure, humidity)
+- "Realistic" testing scenarios with changing data
+
+### Configuring a Generator
+
+When adding or editing a numeric register, select **Generator** as the value type and configure:
+
+**Min Value:**
+
+- Minimum value the generator will produce
+- Generator creates random values between min and max
+- Example: 15 for a temperature sensor with 15°C minimum
+
+**Max Value:**
+
+- Maximum value the generator will produce
+- Must be greater than min value
+- Example: 30 for a temperature sensor with 30°C maximum
+
+**Interval (seconds):**
+
+- How often the value updates
+- Range: 1-3600 seconds
+- Example: 2 seconds for a temperature sensor that updates every 2 seconds
+- Shorter intervals create more realistic simulation but use more CPU
+
+The generator produces a new random value between min and max at each interval. Connected clients see the updated values in real-time.
+
+### Generator Behavior
+
+- Generators start automatically when the register is created
+- Values update at the specified interval continuously
+- Updates are visible to all connected clients in real-time
+- Generators persist across Modbux restarts (settings are saved)
+- You can switch a register between Static and Generator at any time
+
+### Supported Data Types
+
+Generators work with all numeric data types:
+
+- **Integer types**: int16, uint16, int32, uint32, int64, uint64 (whole numbers only)
+- **Floating point types**: float, double (can generate decimal values)
+
+Generators are **not supported** for boolean registers (Coils, Discrete Inputs) - use direct toggle instead.
 
 ## Data Types Reference
 
-Server mode supports 8 numeric data types in three categories:
+Server mode supports 8 numeric data types:
 
-**16-bit types** (1 register): **int16** ranges from -32,768 to 32,767, while **uint16** ranges from 0 to 65,535. These are the most common types in Modbus.
+### 16-bit Types (1 register)
 
-**32-bit types** (2 registers): **int32** and **uint32** provide larger integer ranges, while **float** provides IEEE 754 single-precision floating point (~7 decimal digits precision).
+- **int16**: Signed integer, range -32,768 to 32,767
+- **uint16**: Unsigned integer, range 0 to 65,535
 
-**64-bit types** (4 registers): **int64** and **uint64** handle very large integers, while **double** provides IEEE 754 double-precision floating point (~15 decimal digits precision).
+Most common types in Modbus.
+
+### 32-bit Types (2 registers)
+
+- **int32**: Signed 32-bit integer
+- **uint32**: Unsigned 32-bit integer
+- **float**: IEEE 754 single-precision floating point (~7 decimal digits precision)
+
+### 64-bit Types (4 registers)
+
+- **int64**: Signed 64-bit integer
+- **uint64**: Unsigned 64-bit integer
+- **double**: IEEE 754 double-precision floating point (~15 decimal digits precision)
 
 ## Endianness
 
-Multi-register types (32-bit and 64-bit) can use different byte orders. **Big Endian** (most significant byte first) is the Modbus standard and default setting. **Little Endian** (least significant byte first) is less common but supported for proprietary implementations. Toggle the **LE** indicator when editing a register to switch to Little Endian.
+Multi-register types (32-bit and 64-bit) can use different byte orders:
+
+- **Big Endian (BE)**: Default, Modbus standard (most significant byte first)
+- **Little Endian (LE)**: Less common, for proprietary implementations (least significant byte first)
+
+Toggle the **LE** indicator when editing a register to switch to Little Endian. For detailed explanation of endianness in Modbus, see [Understanding Modbus](Understanding-Modbus).
 
 ## Address Management
 
-Modbux automatically allocates consecutive addresses for multi-register types. For example, a float at address 100 uses addresses 100 and 101, while a double at address 200 uses 200-203. The system prevents address conflicts by validating that no registers overlap - attempting to add a register at an occupied address displays an error. When adding registers, the dialog automatically suggests the first unused address, accounting for multi-register widths to prevent conflicts.
+### Automatic Address Allocation
 
-## Working with Unit IDs
+Modbux automatically allocates consecutive addresses for multi-register types:
 
-Each server supports 248 independent Unit IDs (0-247), where each Unit ID has its own separate register configuration. Use the **Unit ID** dropdown in the toolbar to switch between Unit IDs - the register grid updates to show only the selected Unit ID's registers. Configure different registers for each Unit ID to simulate multiple virtual devices on a single server.
+- **Float at address 100**: Uses addresses 100 and 101
+- **Double at address 200**: Uses addresses 200-203
+- First available address is automatically suggested when adding registers
+
+### Address Conflict Prevention
+
+The system validates that no registers overlap:
+
+- Attempting to add a register at an occupied address displays an error
+- Edit operations validate new addresses before applying
+- Multi-register types check all required addresses
+
+### Address Space Limits
+
+Multi-register types must fit within the address space:
+
+- Maximum address: 65535
+- **Invalid example**: Double at address 65533 (would need 65533-65536, exceeding limit)
+- Modbux prevents these configurations
 
 ## Saving and Loading Configurations
 
-Click **Save** to export your server configuration as a JSON file. The file contains the complete setup including all 248 Unit IDs with their registers, data types, values, generator settings, and comments. This allows you to backup configurations, share test scenarios with team members, or store them in version control. Use **Open** to load a saved configuration - this replaces the current server configuration entirely.
+### Saving Configurations
+
+Click the **SAVE** button to export your server configuration:
+
+**What's saved:**
+
+- Server name and port
+- All configured Unit IDs with their registers
+- Register addresses, data types, and values
+- Generator settings (min, max, interval)
+- Comments and endianness settings
+
+**File format:**
+
+- JSON format
+- Human-readable and editable
+- Can be stored in version control
+
+**Use cases:**
+
+- Backup configurations before making changes
+- Share test scenarios with team members
+- Maintain different device simulation profiles
+- Version control for configuration management
+
+### Loading Configurations
+
+Click the **OPEN** button to load a saved configuration:
+
+- Opens file browser to select JSON configuration
+- **Warning**: Replaces current server configuration entirely
+- All Unit IDs from the file are loaded
+- Useful for quickly switching between test scenarios
 
 ## Next Steps
 
-- [Learn about simulation features](Server-Simulation)
-- [Test with Client mode](Client-Overview)
-- Return to [Server Overview](Server-Overview)
+- [Server Overview](Server-Overview) - Features and interface overview
+- [Test with Client mode](Client-Overview) - Connect and test your server

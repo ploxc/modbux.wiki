@@ -10,6 +10,17 @@ In Server mode, Modbux acts as a **Modbus server/slave** that can:
 - Generate dynamic data for realistic testing
 - Save and load server configurations
 
+## Supported Server Types
+
+### Modbus TCP Server
+
+- Network-based Modbus server
+- Configurable port (default: 502)
+- Multiple instances on different ports
+- Ideal for Ethernet-based testing
+
+Future support may include Modbus RTU (serial) servers.
+
 ## Key Features
 
 ### Multiple Unit IDs Per Server
@@ -22,7 +33,7 @@ Each server can simulate **up to 248 independent devices** (Unit IDs 0-247) on a
   - Separate generator settings per Unit ID
 
 - **Use cases:**
-  - Simulate multi-drop Modbus RTU networks (multiple slaves on one line)
+  - Simulate multi-drop Modbus RTU networks (requires RTU-TCP gateway to convert TCP to RTU)
   - Test client applications that need to communicate with multiple devices
   - Create complex test scenarios with different device types on one server
 
@@ -47,72 +58,167 @@ Use Server mode when you need to:
 - **Create training environments** for learning Modbus
 - **Debug communication** in a controlled environment
 
-## Supported Server Types
-
-### Modbus TCP Server
-
-- Network-based Modbus server
-- Configurable port (default: 502)
-- Multiple instances on different ports
-- Ideal for Ethernet-based testing
-
-Future support may include Modbus RTU (serial) servers.
-
 ## Main Interface Components
 
-### 1. Server Selector
+### Top Bar
 
-Choose which server instance to configure:
+All controls are located in a single horizontal bar at the top of the interface (left to right):
 
-- Up to 10 independent servers
-- Each server has its own configuration
-- Default main server on port 502
+**HOME BUTTON** - Returns to the main Modbux home screen
 
-### 2. Server Configuration
+**OPEN** - Load a saved server configuration
 
-Configure server parameters:
+- Opens JSON configuration files
+- Loads all 248 Unit IDs and their register configurations
+- Replaces current server configuration entirely
 
-- **Port**: Network port (0-65535)
-- **Unit ID**: Select which Unit ID to configure (0-247)
-  - **Important**: Each Unit ID has completely independent register configurations
-  - Switch between Unit IDs to configure different "virtual devices" on the same server
-  - The grid shows only registers for the currently selected Unit ID
-- **Server Name**: Descriptive name for the server
+**SAVE** - Export current server configuration to file
 
-### 3. Control Buttons
+- Saves the complete server configuration to JSON
+- Includes server settings (port, name)
+- Includes all configured Unit IDs with their registers, values, generator settings, and comments
 
-- **Open**: Load a saved configuration
-- **Save**: Export current configuration to file
-- **Clear**: Reset all server configuration
+**CLEAR** - Reset server configuration
 
-### 4. Register Tabs
+- Removes all registers from all Unit IDs
+- Resets server to empty state
+- **Warning**: Cannot be undone
 
-Four collapsible tabs, one for each register type:
+**ADD/DELETE Server Buttons** - Manage server instances
 
-- **Coils**: Read/write binary values
-- **Discrete Inputs**: Read-only binary values
-- **Input Registers**: Read-only 16-bit values
-- **Holding Registers**: Read/write 16-bit values
+- **+ Icon**: Add new server instance (up to 10 total)
+- **Trash Icon**: Delete current server instance
 
-### 5. Register Grids
+**SERVER SELECTOR** - Button group to select which server instance to configure (1-10)
 
-Display configured registers:
+- Exclusive selection: one server is always active
+- Each button displays the server's port number as text (e.g., "502", "5020")
+- Click a server button to switch to that server's configuration
+- Active server button is visually highlighted
+- Each server runs independently on its own port
+- Default main server starts on port 502
 
-- Address
-- Data type
-- Current value
-- Comment
-- Endianness indicator
+**Server Name** - Text input for descriptive server name
 
-### 6. Register Actions
+- Helps identify servers when running multiple instances
+- Saved in configuration files
 
-- **Add**: Create new registers
-- **Edit**: Modify existing registers
-- **Delete**: Remove registers
-- **Batch Clear**: Remove all registers of a type
+**Unit ID Dropdown** - Select which Unit ID to configure (0-247)
+
+- **Critical**: Each Unit ID has completely independent register configurations
+- Each Unit ID acts as a separate virtual device sharing the same IP and port
+- Switch between Unit IDs to configure different "virtual devices"
+- The register grid updates to show only the selected Unit ID's registers
+- Unit IDs with configured registers are visually highlighted in the dropdown
+
+**Port** - Input field for network port (0-65535)
+
+- Default: 502 (standard Modbus TCP port)
+- Modbux validates port availability automatically
+- Ports must be unique per server
+
+**Important Note:** Servers start automatically when configured. There is no manual start/stop control - servers are always running and ready to accept connections.
+
+### Register Containers
+
+Four collapsible containers, one for each Modbus register type. All containers are visible simultaneously - click to expand/collapse:
+
+- **Coils** (Function Codes 1, 5, 15)
+  - Read/write boolean (1-bit) registers
+  - Typical use: Relay control, digital outputs
+  - Click on bit values to toggle directly
+- **Discrete Inputs** (Function Code 2)
+  - Read-only boolean registers
+  - Typical use: Switch states, digital sensors
+  - Click on bit values to toggle (for simulation purposes)
+- **Input Registers** (Function Code 4)
+  - Read-only 16-bit numeric registers
+  - Typical use: Sensor measurements, analog inputs
+  - Can hold multi-register data types (32-bit, 64-bit)
+- **Holding Registers** (Function Codes 3, 6, 16)
+  - Read/write 16-bit numeric registers
+  - Typical use: Configuration, setpoints, general data storage
+  - Can hold multi-register data types (32-bit, 64-bit)
+
+Each container expands to show the register grid and an **Add Register** button. Collapse containers to save screen space while keeping them accessible.
+
+### Register Grid (Within Each Container)
+
+Displays configured registers with the following columns:
+
+- **Address**: Register address (0-65535)
+  - Multi-register types show starting address
+- **Data Type**: Type of data stored
+  - 16-bit: int16, uint16
+  - 32-bit: int32, uint32, float (occupies 2 consecutive addresses)
+  - 64-bit: int64, uint64, double (occupies 4 consecutive addresses)
+- **Value**: Current register value
+  - Updates in real-time for generators
+  - Can be edited directly for static values
+- **LE Indicator**: Shows if Little-Endian byte order is used (32/64-bit types only)
+  - Default is Big-Endian (Modbus standard)
+  - Toggle in register configuration
+- **Comment**: User-defined description
+  - Document register purpose, units, value ranges
+  - Helps when sharing configurations with team members
+- **Actions**: Per-row action buttons
+  - **Edit Icon** (pencil): Modify register configuration
+  - **Delete Icon** (trash): Remove this register
+
+### Register Actions
+
+**Add Register Button** (within each container):
+
+- Opens configuration dialog for new register
+- Configure: Address, Data Type, Value (Static or Generator), Comment, Endianness
+- Modbux suggests first available address automatically
+- Validates address conflicts and address space limits
+
+**Batch Clear Button** (within each container):
+
+- Removes all registers of that type for the current Unit ID
+- Useful for quickly resetting a register type
+- **Warning**: Cannot be undone
+
+## Typical Workflow
+
+1. **Select Server and Port**
+   - Choose server instance from dropdown (or use default)
+   - Configure port number (default 502)
+   - Enter descriptive server name
+
+2. **Select Unit ID**
+   - Choose Unit ID from dropdown (default 0)
+   - Remember: Each Unit ID represents a separate virtual device
+
+3. **Add Registers**
+   - Expand the desired register type container (Coils, Discrete Inputs, Input Registers, or Holding Registers)
+   - Click **Add Register** button
+   - Configure register:
+     - Address (automatically suggested)
+     - Data type (int16, uint16, int32, uint32, float, int64, uint64, double)
+     - Value type: Static (fixed) or Generator (dynamic random within min/max range)
+     - Optional comment
+   - Repeat for all needed registers
+
+4. **Configure Multiple Unit IDs** (optional)
+   - Switch to different Unit ID using dropdown
+   - Add registers for that Unit ID
+   - Repeat for as many Unit IDs as needed
+
+5. **Test Your Server**
+   - Use Split mode to open built-in client
+   - In client: Connect to 127.0.0.1 using the same port
+   - Read/write registers to verify configuration
+   - For external clients (PLCs, SCADA): Use your PC's network IP address (e.g., 192.168.1.100:502)
+
+6. **Save Configuration** (optional)
+   - Enter server name
+   - Click **Save** button
+   - Choose filename and location
+   - All 248 Unit IDs and settings are saved to JSON file
 
 ## Next Steps
 
-- [Quick Start](Server-Quick-Start)
-- [Learn about configuration](Server-Configuration)
-- [Test with Client mode](Client-Overview)
+- [Server Configuration](Server-Configuration) - Complete guide for configuring servers and registers
+- [Test with Client mode](Client-Overview) - Connect and test your server
