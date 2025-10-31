@@ -152,6 +152,9 @@ Each container expands to show the register grid and an **Add Register** button.
 
 Displays configured registers with the following columns:
 
+- **LE Indicator**: ONLY Shows if Little-Endian byte order is used (32/64-bit types only)
+  - Default is Big-Endian (Modbus standard)
+  - Toggle in register configuration
 - **Address**: Register address (0-65535)
   - Multi-register types show starting address
 - **Data Type**: Type of data stored
@@ -161,9 +164,6 @@ Displays configured registers with the following columns:
 - **Value**: Current register value
   - Updates in real-time for generators
   - Can be edited directly for static values
-- **LE Indicator**: Shows if Little-Endian byte order is used (32/64-bit types only)
-  - Default is Big-Endian (Modbus standard)
-  - Toggle in register configuration
 - **Comment**: User-defined description
   - Document register purpose, units, value ranges
   - Helps when sharing configurations with team members
