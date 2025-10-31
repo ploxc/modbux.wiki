@@ -48,7 +48,7 @@ If you want to **connect to and test a Modbus device**:
 3. Click **Connect**
 4. Start reading and writing registers
 
-See [Client Mode Connection](Client-Connection) for detailed instructions.
+See [Client Connection](Client-Connection) for detailed instructions.
 
 ### As a Server
 
@@ -59,7 +59,7 @@ If you want to **simulate a Modbus device**:
 3. Add registers (coils, holding registers, etc.)
 4. Your server starts automatically
 
-See [Server Mode Overview](Server-Overview) for detailed instructions.
+See [Server Overview](Server-Overview) for detailed instructions.
 
 ### Split Mode
 
