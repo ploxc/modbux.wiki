@@ -1,3 +1,7 @@
+> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux v2 documentation](https://www.ploxc.com/modbux/docs/v1/getting-started) for up-to-date information.
+
+---
+
 This guide covers the register grid interface, reading, writing, and monitoring Modbus registers in Client mode.
 
 **New to Modbus?** See [Understanding Modbus](Understanding-Modbus) for an explanation of register types, addressing, function codes, and common concepts.

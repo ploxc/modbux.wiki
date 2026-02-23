@@ -1,3 +1,7 @@
+> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux v2 documentation](https://www.ploxc.com/modbux/docs/v1/getting-started) for up-to-date information.
+
+---
+
 While Modbus may seem complex at first—especially due to variations in addressing, function codes, Unit IDs, and differences between serial and TCP/IP communication—it becomes much simpler with a solid understanding of the basic principles.
 
 ## Terminology: Master-Slave vs Client-Server

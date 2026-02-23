@@ -1,3 +1,7 @@
+> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux v2 documentation](https://www.ploxc.com/modbux/docs/v1/getting-started) for up-to-date information.
+
+---
+
 This guide explains how to connect to Modbus devices using both TCP and RTU protocols.
 
 ## Connection Panel

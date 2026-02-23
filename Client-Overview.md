@@ -1,3 +1,7 @@
+> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux v2 documentation](https://www.ploxc.com/modbux/docs/v1/getting-started) for up-to-date information.
+
+---
+
 Client mode allows you to connect to Modbus devices, read and write registers, and monitor device communication in real-time.
 
 ## What is Client Mode?

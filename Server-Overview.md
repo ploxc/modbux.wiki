@@ -1,3 +1,7 @@
+> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux v2 documentation](https://www.ploxc.com/modbux/docs/v1/getting-started) for up-to-date information.
+
+---
+
 Server mode allows you to create and configure virtual Modbus servers for testing, development, and simulation.
 
 ## What is Server Mode?
