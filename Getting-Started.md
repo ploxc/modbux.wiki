@@ -1,4 +1,4 @@
-> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux v2 documentation](https://www.ploxc.com/modbux/docs/v2/getting-started) for up-to-date information.
+> **⚠️ Deprecated:** This wiki is no longer maintained. Please refer to the [official Modbux documentation](https://www.ploxc.com/modbux/docs/latest) for up-to-date information.
 
 ---
 
